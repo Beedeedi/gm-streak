@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  --bg-color: #080911;
+  --card-bg: rgba(17, 19, 36, 0.65);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --primary-glow: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(168, 85, 247, 0.05) 50%, transparent 100%);
+  --accent-purple: #8b5cf6;
+  --accent-pink: #ec4899;
+  --accent-fire: #ff4d00;
+  --accent-fire-glow: #ff9d00;
+  --text-main: #ffffff;
+  --text-muted: #8a8d9f;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Premium Animations */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.2), 0 0 5px rgba(236, 72, 153, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.4), 0 0 15px rgba(236, 72, 153, 0.2);
+  }
+}
+
+@keyframes fireBurn {
+  0%, 100% {
+    transform: scale(1) rotate(-2deg);
+    filter: drop-shadow(0 0 10px var(--accent-fire)) drop-shadow(0 0 20px rgba(255, 77, 0, 0.5));
+  }
+  50% {
+    transform: scale(1.05) rotate(2deg);
+    filter: drop-shadow(0 0 15px var(--accent-fire-glow)) drop-shadow(0 0 30px rgba(255, 157, 0, 0.7));
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes ringPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* Utilities */
+.glass-panel {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.fire-glow {
+  animation: fireBurn 2s infinite ease-in-out;
+}
+
+.float-animation {
+  animation: float 4s infinite ease-in-out;
+}
+
+.pulse-glow-button {
+  animation: pulseGlow 3s infinite ease-in-out;
+}
+
+.pulse-glow-button:hover {
+  animation: none;
+  box-shadow: 0 0 25px rgba(139, 92, 246, 0.6), 0 0 10px rgba(236, 72, 153, 0.3);
+}
+
+/* Ring pulse animation wrapper */
+.ring-pulse::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  right: -8px;
+  bottom: -8px;
+  border: 2px solid var(--accent-purple);
+  border-radius: 50%;
+  animation: ringPulse 2s infinite ease-out;
+  pointer-events: none;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}

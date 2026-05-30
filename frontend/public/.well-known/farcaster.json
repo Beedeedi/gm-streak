@@ -1,0 +1,15 @@
+{
+  "account": {
+    "fid": 0,
+    "type": "custody",
+    "key": "0x0000000000000000000000000000000000000000"
+  },
+  "frame": {
+    "version": "1",
+    "name": "GM Streak",
+    "iconUrl": "https://gm-streak.vercel.app/icon.png",
+    "homeUrl": "https://gm-streak.vercel.app/",
+    "imageUrl": "https://gm-streak.vercel.app/og-image.png",
+    "buttonTitle": "Play GM Streak"
+  }
+}
