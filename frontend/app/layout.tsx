@@ -29,9 +29,13 @@ const frameMetadata = {
 export const metadata: Metadata = {
   title: "GM Streak — Daily Check-in Mini App on Base",
   description: "Keep up your GM Streak daily on Base. Sponsored gasless check-ins via Coinbase Paymaster.",
+  icons: {
+    icon: "/icon.png",
+  },
   other: {
     "fc:miniapp": JSON.stringify(frameMetadata),
     "fc:frame": JSON.stringify(frameMetadata),
+    "base:app_id": "6a1c8fb8ac7b22973145d00b",
   },
 };
 
@@ -45,6 +49,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      
       <body className="min-h-full flex flex-col bg-[#0b0c15] text-white">
         <Web3Providers>{children}</Web3Providers>
       </body>
