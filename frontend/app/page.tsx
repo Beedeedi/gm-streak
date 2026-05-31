@@ -245,7 +245,7 @@ export default function Home() {
         </span>
         <div className="flex items-center gap-6">
           <a
-            href={`https://sepolia.basescan.org/address/${CONTRACT_ADDRESS}`}
+            href={`https://basescan.org/address/${CONTRACT_ADDRESS}`}
             target="_blank"
             rel="noopener noreferrer"
             className="text-xs text-[#8a8d9f] hover:text-indigo-400 transition-colors inline-flex items-center gap-1"

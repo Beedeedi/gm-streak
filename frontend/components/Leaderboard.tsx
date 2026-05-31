@@ -82,7 +82,7 @@ export default function Leaderboard() {
                   <td className="py-3.5 align-middle">{getRankBadge(idx + 1)}</td>
                   <td className="py-3.5 align-middle font-medium text-gray-300">
                     <a
-                      href={`https://sepolia.basescan.org/address/${entry.address}`}
+                      href={`https://basescan.org/address/${entry.address}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 hover:text-indigo-400 transition-colors"

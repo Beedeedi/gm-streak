@@ -2,13 +2,13 @@
 
 import React, { useState } from "react";
 import { WagmiProvider, createConfig, http } from "wagmi";
-import { baseSepolia } from "wagmi/chains";
+import { base } from "wagmi/chains";
 import { coinbaseWallet, injected } from "wagmi/connectors";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { OnchainKitProvider } from "@coinbase/onchainkit";
 
 export const wagmiConfig = createConfig({
-  chains: [baseSepolia],
+  chains: [base],
   connectors: [
     injected(),
     coinbaseWallet({
@@ -17,7 +17,7 @@ export const wagmiConfig = createConfig({
     }),
   ],
   transports: {
-    [baseSepolia.id]: http("https://sepolia.base.org"),
+    [base.id]: http("https://mainnet.base.org"),
   },
 });
 
@@ -28,7 +28,7 @@ export default function Web3Providers({ children }: { children: React.ReactNode 
     <WagmiProvider config={wagmiConfig}>
       <QueryClientProvider client={queryClient}>
         <OnchainKitProvider
-          chain={baseSepolia}
+          chain={base}
           apiKey={process.env.NEXT_PUBLIC_ONCHAINKIT_API_KEY || ""}
         >
           {children}

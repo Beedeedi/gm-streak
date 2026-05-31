@@ -1,5 +1,5 @@
 import { createPublicClient, http, parseAbiItem } from "viem";
-import { baseSepolia } from "viem/chains";
+import { base } from "viem/chains";
 import { CONTRACT_ADDRESS } from "./contract";
 
 export interface LeaderboardEntry {
@@ -13,8 +13,8 @@ const DEPLOY_BLOCK = 41722000n; // Start block close to deployment for fast fetc
 export async function fetchLeaderboard(): Promise<LeaderboardEntry[]> {
   try {
     const publicClient = createPublicClient({
-      chain: baseSepolia,
-      transport: http("https://sepolia.base.org"),
+      chain: base,
+      transport: http("https://mainnet.base.org"),
     });
 
     const logs = await publicClient.getLogs({
